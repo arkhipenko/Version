@@ -1,0 +1,28 @@
+{
+  "name": "Version",
+  "keywords": "version, firmware, ota, dfu, compatibility",
+  "description": "Compact firmware version TYPE.VARIANT.PATCH[-TAG] for embedded devices: heap-free parsing, hex and packed forms, ordering, compatibility and update checks",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arkhipenko/Version"
+  },
+  "authors": [
+    {
+      "name": "Anatoli Arkhipenko",
+      "email": "arkhipenko@hotmail.com",
+      "url": "https://github.com/arkhipenko",
+      "maintainer": true
+    }
+  ],
+  "version": "2.0.0",
+  "license": "BSD-3-Clause",
+  "frameworks": "*",
+  "platforms": "*",
+  "export": {
+    "exclude": [
+      "tests",
+      ".github",
+      "_*"
+    ]
+  }
+}

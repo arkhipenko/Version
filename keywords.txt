@@ -1,0 +1,55 @@
+#######################################
+# Syntax Coloring Map For Version
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+Version	KEYWORD1
+versionStringType_t	KEYWORD1
+versionCompatibilityOption_t	KEYWORD1
+versionReplacePolicy_t	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+toString	KEYWORD2
+toHexString	KEYWORD2
+number	KEYWORD2
+compare	KEYWORD2
+comparePatch	KEYWORD2
+compatible	KEYWORD2
+canReplace	KEYWORD2
+major	KEYWORD2
+minor	KEYWORD2
+patch	KEYWORD2
+tag	KEYWORD2
+isValid	KEYWORD2
+setPatch	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+
+VERSION_HEX	LITERAL1
+VERSION_STRING	LITERAL1
+VERSION_AUTO	LITERAL1
+VERSION_COMP_NONE	LITERAL1
+VERSION_COMP_MAJOR_ONLY	LITERAL1
+VERSION_COMP_MINOR_ONLY	LITERAL1
+VERSION_COMP_MAJOR_MINOR	LITERAL1
+VERSION_COMP_ANY	LITERAL1
+VERSION_COMP_TYPE	LITERAL1
+VERSION_COMP_TYPE_VARIANT	LITERAL1
+VERSION_REPLACE_NEWER	LITERAL1
+VERSION_REPLACE_NOT_OLDER	LITERAL1
+VERSION_REPLACE_ANY	LITERAL1
+VERSION_NUMBER	LITERAL1
+VERSION_STRING_SIZE	LITERAL1
+VERSION_HEX_SIZE	LITERAL1
+VERSION_TAG_LEN	LITERAL1
+VERSION_STRING_API	LITERAL1
+VERSION_LIBRARY_VERSION	LITERAL1
+VERSION_LIBRARY_VERSION_STRING	LITERAL1
