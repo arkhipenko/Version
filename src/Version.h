@@ -31,8 +31,8 @@
 #include <WString.h>
 #endif
 
-#define VERSION_LIBRARY_VERSION_STRING  "2.0.0"
-#define VERSION_LIBRARY_VERSION         20000   // major * 10000 + minor * 100 + patch
+#define VERSION_LIBRARY_VERSION_STRING  "2.0.1"
+#define VERSION_LIBRARY_VERSION         20001   // major * 10000 + minor * 100 + patch
 
 #define VERSION_TAG_LEN     32
 #define VERSION_TYPE_LEN    VERSION_TAG_LEN     // deprecated: use VERSION_TAG_LEN

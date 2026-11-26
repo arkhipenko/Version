@@ -211,7 +211,7 @@ static void testCompatible() {
 static void testCanReplace() {
     Version cur(4, 1, 70);
 
-    //  Default: same type and variant, newer (the vo2 dfu_core rule).
+    //  Default: same type and variant, newer.
     CHECK( Version(4, 1, 71).canReplace(cur) );
     CHECK( Version(4, 1, 71, "rc1").canReplace(cur) );
     CHECK( !Version(4, 1, 70).canReplace(cur) );
@@ -220,7 +220,7 @@ static void testCanReplace() {
     CHECK( !Version(4, 2, 90).canReplace(cur) );
     CHECK( !Version(5, 1, 90).canReplace(cur) );
 
-    //  Same or newer (the dti rule).
+    //  Same or newer.
     CHECK( Version(4, 1, 70).canReplace(cur, VERSION_COMP_TYPE_VARIANT, VERSION_REPLACE_NOT_OLDER) );
     CHECK( !Version(4, 1, 69).canReplace(cur, VERSION_COMP_TYPE_VARIANT, VERSION_REPLACE_NOT_OLDER) );
 
@@ -265,8 +265,8 @@ static void testMutationAndAliases() {
     v.setPatch(0);
     CHECK( streq(str(v), "4.1.0-rc9") );
     CHECK( VERSION_TYPE_LEN == VERSION_TAG_LEN );
-    CHECK( VERSION_LIBRARY_VERSION == 20000 );
-    CHECK( streq(VERSION_LIBRARY_VERSION_STRING, "2.0.0") );
+    CHECK( VERSION_LIBRARY_VERSION == 20001 );
+    CHECK( streq(VERSION_LIBRARY_VERSION_STRING, "2.0.1") );
     CHECK( sizeof(Version) == 38 );
 }
 
@@ -299,17 +299,17 @@ static void testStringApi() {
     CHECK( Version::hex2dec("ffffffff") == -1 );
 }
 
-//  Call patterns copied from existing 1.x consumers. With VERSION_STRING_API they must compile.
+//  Call patterns of 1.x code. With VERSION_STRING_API they must compile.
 static uint32_t consumerPatterns() {
-    Version appVersion(4, 1, 67, "rc9");                              //  gen4 Configuration
-    appVersion.setPatch(0);                                           //  gen4 main.cpp
-    Version pkg((uint8_t) 4, (uint8_t) 1, (uint16_t) 3);              //  vo2 dfu_core
+    Version appVersion(4, 1, 67, "rc9");
+    appVersion.setPatch(0);
+    Version pkg((uint8_t) 4, (uint8_t) 1, (uint16_t) 3);
     bool ok = pkg.compatible(appVersion, VERSION_COMP_MAJOR_MINOR) && pkg.comparePatch(appVersion) > 0;
-    Version s(String("4.1.70"), VERSION_STRING);                      //  gen4 flasher, dti
+    Version s(String("4.1.70"), VERSION_STRING);
     Version h(String("04010046"), VERSION_HEX);
-    String chipId = Version::right(String("a1b2c3d4e5f6"), 6);        //  bplx main.cpp
-    int32_t c = Version::hex2dec(String(chipId[chipId.length() - 1]));//  gen4 Ble.cpp
-    const char* logText = pkg.toString().c_str();                     //  vo2 dfu_core logging
+    String chipId = Version::right(String("a1b2c3d4e5f6"), 6);
+    int32_t c = Version::hex2dec(String(chipId[chipId.length() - 1]));
+    const char* logText = pkg.toString().c_str();
     (void) logText;
     if ( s.compare(h) == 0 && ok && c >= 0 && h.isValid() ) return appVersion.number();
     return s.type().length();

@@ -6,7 +6,7 @@ Compact firmware version for embedded devices: `TYPE.VARIANT.PATCH[-TAG]`.
 
 One small C++ class that parses a version from text or hex, prints it into a char buffer, packs it into 32 bits, and answers the two questions a device asks about another piece of firmware or data: "can I use it?" (compatibility) and "is it newer?" (ordering).
 
-- Version 2.0.0, BSD 3-Clause license.
+- Version 2.0.1, BSD 3-Clause license.
 - Char arrays only. No heap allocation, no `printf`, no Arduino dependency: it builds with plain C++11 on Arduino cores, ESP-IDF and a Linux host.
 - The Arduino `String` API of version 1.x is available for migration when `VERSION_STRING_API` is defined.
 
@@ -193,7 +193,7 @@ switch ( record.fwVersion ) {
 | `setPatch(uint16_t)` | Changes PATCH, for example to force an update by posing as release 0. |
 | `VERSION_NUMBER(t, v, p)` | Compile-time packed number. |
 | `VERSION_STRING_SIZE`, `VERSION_HEX_SIZE`, `VERSION_TAG_LEN` | 47, 9, 32. |
-| `VERSION_LIBRARY_VERSION`, `VERSION_LIBRARY_VERSION_STRING` | `20000` and `"2.0.0"`. For `#if` checks. |
+| `VERSION_LIBRARY_VERSION`, `VERSION_LIBRARY_VERSION_STRING` | `20001` and `"2.0.1"`. For `#if` checks. |
 
 All getters and comparisons are `const` and take `const Version&`, so constants and temporaries work: `if ( v >= Version(4, 1, 0) )`.
 
@@ -224,10 +224,10 @@ Copies of this library exist in many projects under several variants, all labell
 | Text constructors default to `VERSION_AUTO` (was `VERSION_HEX`). | Valid 8-digit hex strings parse as before. Dotted strings now parse correctly instead of being misread as hex (`"4.1.1234"` was 4.1.4660). |
 | Parsing is strict. | Input that used to give a wrong but "valid" value is now invalid: `"1.x.3"` (was 1.0.3), `"300.1.1"` (was 44.1.1), `"zz010046"` (was 0.1.70). |
 | A leading `v` is accepted. | `"v4.1.70"` was 0.1.70, now 4.1.70. |
-| `compare()` and `comparePatch()` return -1, 0 or 1 instead of a difference. | Code that tests the sign against 0 is unaffected. That covers every caller found. |
+| `compare()` and `comparePatch()` return -1, 0 or 1 instead of a difference. | Code that tests the sign against 0 is unaffected. |
 | `compare()` works for TYPE 128 and above. | It used to return the wrong sign. |
 | `comparePatch()` works for PATCH above 32767 on AVR. | It used to overflow a 16-bit `int`. |
-| `setPatch()` is part of the library. | Previously only in the smartcuffs gen4 copy. |
+| `setPatch()` is part of the library. | Previously only in some 1.x copies. |
 | Suffix renamed TAG. | `tag()` returns `const char*`. `type()` exists only with `VERSION_STRING_API`. `VERSION_TYPE_LEN` still works. |
 
 Code that must build against both old and new copies can test `#if defined(VERSION_LIBRARY_VERSION) && VERSION_LIBRARY_VERSION >= 20000`.

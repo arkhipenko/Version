@@ -45,8 +45,8 @@ jobs:
       - name: Compile ${{ matrix.example }}
         run: arduino-cli compile --fqbn ${{ matrix.fqbn }} ./examples/${{ matrix.example }} --warnings more
 
-  # PlatformIO: the examples on nRF52840 with the n-able core (the platform of the vo2
-  # firmware), and an ESP-IDF build without Arduino to prove the core needs no Arduino headers.
+  # PlatformIO: the examples on nRF52840 with the n-able core, and an ESP-IDF build
+  # without Arduino to prove the core needs no Arduino headers.
   platformio:
     runs-on: ubuntu-latest
     steps:
