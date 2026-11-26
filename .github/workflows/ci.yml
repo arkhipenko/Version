@@ -55,7 +55,8 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
+          # Pinned: the ESP-IDF build installs Python packages that cannot be built on Python 3.15.
+          python-version: '3.12'
       - name: Install PlatformIO
         run: |
           python -m pip install --upgrade pip
