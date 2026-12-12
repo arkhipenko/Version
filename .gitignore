@@ -1,4 +1,4 @@
-# Claude Code and Design Central files
+# Local agent tooling (not part of the library)
 .claude/
 CLAUDE.md
 .dc/
